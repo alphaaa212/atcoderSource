@@ -1,0 +1,59 @@
+C++ のコンパイル設定をする
+以下の記事を参考に C++ コンパイル時の設定をする。
+
+【VScode＋WSLで始める】競プロ用C++デバッグ環境構築 - Qiita
+【VScode＋WSLで始める】競プロ用C++デバッグ環境構築 - Qiita
+はじめに VScodeとWSLでのC++のデバッグ環境を整えます． とりあえずスタートラインに立ちたい方やVScodeのデバッグ機能を使って競プロをやりたいという人向けの記事です． 競プロを始めるための最小構成の紹介となります． デバッガがなくても始められますが，これがあ...
+qiita.com
+qiita.com favicon
+AtCoderSolutionディレクトリ上に適当な C++ ファイルを作成し、それを選択している状態でCtrl + Shift + Bでビルドを試みる。すると、.vscode/tasks.jsonが生成される。
+tasks.jsonを以下のように書き換える。
+JSON
+Copy
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "c++ build for AtCoder",
+      "type": "shell",
+      "options": {
+        "cwd": "${fileDirname}"
+      },
+      "command": "g++",
+      "args": [
+        "-std=c++23",
+        "-I",
+        "${workspaceFolder}/ac-library/",
+        "-g",
+        "-O0",
+        "-Wall",
+        "-Wextra",
+        "${file}",
+        "-o",
+        "${workspaceFolder}/a.out"
+      ],
+      "group": "build"
+    }
+  ]
+}
+VSCode の C++ IntelliSense 設定をする
+コマンドパレットをから「C/C++:Edit Configurations(JSON)」を選択。すると、.vscode/c_cpp_properties.jsonが生成される。
+c_cpp_properties.jsonを以下のように書き換える。
+JSON
+Copy
+{
+  "configurations": [
+    {
+      "name": "WSL",
+      "intelliSenseMode": "gcc-x64",
+      "compilerPath": "/usr/bin/gcc-12",
+      "includePath": [
+        "${workspaceFolder}/**",
+        "${workspaceFolder}/ac-library/"
+      ],
+      "defines": [],
+      "cStandard": "c11",
+      "cppStandard": "c++23"
+    }
+  ],
+  "version": 4
